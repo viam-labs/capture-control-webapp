@@ -1,4 +1,5 @@
-// Robot-side helpers for the devrel:so101:teleop service and erh:vmodutils:arm-position-saver
+// Robot-side helpers for teleop services (any generic service whose status reply has a boolean
+// `running`, such as devrel:so101:teleop or viam:teleop) and erh:vmodutils:arm-position-saver
 // switches. No SDK imports: callers pass SDK clients, which match these shapes.
 
 export type DoCommander = { doCommand(cmd: { command: string }): Promise<unknown> };
