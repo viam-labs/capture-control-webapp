@@ -22,11 +22,13 @@ For full documentation, see [Viam Apps](https://docs.viam.com/build-apps/hosting
 }
 ```
 
-2. Point the data manager at it, and add the sensor to the data manager's `depends_on`:
+2. Point the data manager at it:
 
 ```json
 "attributes": { "capture_control_sensor": { "name": "demo-capture", "key": "overrides" } }
 ```
+
+The data manager finds the sensor without it being in `depends_on`. Add the sensor to the data manager's `depends_on` only if the data manager shouldn't start until the sensor is running, for example so that components with capture configured aren't captured at their own frequency while the module starts. If you do, remove the sensor from `depends_on` before you disable it. Viam leaves disabled resources out of the machine's configuration, so the data manager can't start without that dependency, and all capture and sync stop. See [Capture on demand](https://docs.viam.com/data/capture-sync/capture-on-demand/#point-the-data-manager-at-the-sensor).
 
 Each episode becomes one Viam sequence tagged `task:<task>`, `session:<id>`, `fps:<fps>`. Nothing is captured between episodes.
 
