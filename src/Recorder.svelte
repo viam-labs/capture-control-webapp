@@ -438,7 +438,7 @@
       {#if teleops.length > 1}
         <small class="hint">{teleops.length} teleop services found; T needs exactly one.</small>
       {:else if !teleop}
-        <small class="hint">No devrel:so101:teleop service found.</small>
+        <small class="hint">No teleop service found.</small>
       {/if}
       <button type="button" class="pill" disabled={!canHome} onclick={(e) => { homeRequested = true; e.currentTarget.blur(); }} title={homeSavers.join(', ')}>
         {homing ? 'Homing…' : 'Home'} <kbd>H</kbd>
